@@ -1,0 +1,49 @@
+@baseUrl = http://localhost:5080
+@apiKey = dev-api-key
+
+### Health check (no API key needed)
+GET {{baseUrl}}/health
+
+### Create a product
+POST {{baseUrl}}/api/products
+X-Api-Key: {{apiKey}}
+Content-Type: application/json
+
+{
+  "name": "Shoe",
+  "colour": "Red",
+  "price": 49.99
+}
+
+### Create another product
+POST {{baseUrl}}/api/products
+X-Api-Key: {{apiKey}}
+Content-Type: application/json
+
+{
+  "name": "Sock",
+  "colour": "Blue",
+  "price": 5
+}
+
+### Get all products
+GET {{baseUrl}}/api/products
+X-Api-Key: {{apiKey}}
+
+### Get only red products
+GET {{baseUrl}}/api/products?colour=red
+X-Api-Key: {{apiKey}}
+
+### Invalid product (expect 400 with validation errors)
+POST {{baseUrl}}/api/products
+X-Api-Key: {{apiKey}}
+Content-Type: application/json
+
+{
+  "name": "",
+  "colour": "",
+  "price": 0
+}
+
+### No API key (expect 401)
+GET {{baseUrl}}/api/products
